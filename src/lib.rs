@@ -48,7 +48,9 @@ impl DataGovernance {
     }
 
     pub fn add_policy(&mut self, policy: GovernancePolicy) -> Result<(), GovernanceError> {
-        if policy.name.trim().is_empty() { return Err(GovernanceError::EmptyName); }
+        if policy.name.trim().is_empty() {
+            return Err(GovernanceError::EmptyName);
+        }
         let id = policy.id.clone();
         if self.policies.contains_key(&id) {
             return Err(GovernanceError::DuplicatePolicy(id.clone()));
@@ -57,9 +59,13 @@ impl DataGovernance {
         Ok(())
     }
 
-    pub fn policy_count(&self) -> usize { self.policies.len() }
+    pub fn policy_count(&self) -> usize {
+        self.policies.len()
+    }
 
-    pub fn get_policy(&self, id: &str) -> Option<&GovernancePolicy> { self.policies.get(id) }
+    pub fn get_policy(&self, id: &str) -> Option<&GovernancePolicy> {
+        self.policies.get(id)
+    }
 }
 
 #[cfg(test)]
@@ -76,7 +82,12 @@ mod tests {
     #[test]
     fn test_add_policy_aaa() {
         let mut g = DataGovernance::new("My Governance");
-        let p = GovernancePolicy { id: "p1".into(), name: "PII retention".into(), description: "30-day retention limit".into(), is_active: true };
+        let p = GovernancePolicy {
+            id: "p1".into(),
+            name: "PII retention".into(),
+            description: "30-day retention limit".into(),
+            is_active: true,
+        };
         g.add_policy(p).unwrap();
         assert_eq!(g.policy_count(), 1);
     }
@@ -84,16 +95,31 @@ mod tests {
     #[test]
     fn test_empty_name_rejected_aaa() {
         let mut g = DataGovernance::new("My Governance");
-        let p = GovernancePolicy { id: "x".into(), name: "".into(), description: "desc".into(), is_active: true };
+        let p = GovernancePolicy {
+            id: "x".into(),
+            name: "".into(),
+            description: "desc".into(),
+            is_active: true,
+        };
         assert!(g.add_policy(p).is_err());
     }
 
     #[test]
     fn test_duplicate_rejected_aaa() {
         let mut g = DataGovernance::new("My Governance");
-        let p = GovernancePolicy { id: "x".into(), name: "X".into(), description: "desc".into(), is_active: true };
+        let p = GovernancePolicy {
+            id: "x".into(),
+            name: "X".into(),
+            description: "desc".into(),
+            is_active: true,
+        };
         g.add_policy(p).unwrap();
-        let p2 = GovernancePolicy { id: "x".into(), name: "X".into(), description: "desc".into(), is_active: true };
+        let p2 = GovernancePolicy {
+            id: "x".into(),
+            name: "X".into(),
+            description: "desc".into(),
+            is_active: true,
+        };
         assert!(g.add_policy(p2).is_err());
     }
 }
