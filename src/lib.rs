@@ -8,7 +8,7 @@ use std::collections::BTreeMap;
 use std::fmt;
 
 /// Governance policy.
-#[derive(Debug, Clone, PartialEq, Eq)]
+#[derive(Debug, Clone, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
 pub struct GovernancePolicy {
     pub id: String,
     pub name: String,
@@ -34,6 +34,7 @@ impl fmt::Display for GovernanceError {
 impl std::error::Error for GovernanceError {}
 
 /// Data governance framework.
+#[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
 pub struct DataGovernance {
     pub name: String,
     policies: BTreeMap<String, GovernancePolicy>,
@@ -65,6 +66,36 @@ impl DataGovernance {
 
     pub fn get_policy(&self, id: &str) -> Option<&GovernancePolicy> {
         self.policies.get(id)
+    }
+}
+
+impl DataGovernance {
+    /// Persist governance state as JSON.
+    pub fn save_to(&self, path: &std::path::Path) -> std::io::Result<()> {
+        let text = serde_json::to_string_pretty(self)
+            .map_err(|e| std::io::Error::new(std::io::ErrorKind::InvalidData, e))?;
+        std::fs::write(path, text)
+    }
+
+    /// Load governance state written by [`Self::save_to`].
+    pub fn load_from(path: &std::path::Path) -> Result<Self, String> {
+        let text = std::fs::read_to_string(path).map_err(|e| e.to_string())?;
+        serde_json::from_str(&text).map_err(|e| e.to_string())
+    }
+
+    /// Iterate policies in id order.
+    pub fn policies(&self) -> impl Iterator<Item = &GovernancePolicy> {
+        self.policies.values()
+    }
+
+    /// Activate or deactivate a policy.
+    pub fn set_active(&mut self, id: &str, active: bool) -> Result<(), String> {
+        let p = self
+            .policies
+            .get_mut(id)
+            .ok_or_else(|| format!("no policy {id}"))?;
+        p.is_active = active;
+        Ok(())
     }
 }
 
