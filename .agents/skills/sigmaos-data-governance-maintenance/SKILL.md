@@ -1,6 +1,6 @@
 ---
 name: sigmaos-data-governance-maintenance
-description: Maintain SigmaOS-data-governance (system): data governance model.
+description: "Maintain SigmaOS-data-governance (system): data governance model."
 ---
 
 # SigmaOS-data-governance Maintenance & Parity Skill
