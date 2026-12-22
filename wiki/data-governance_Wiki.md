@@ -4,7 +4,7 @@ data governance model
 
 ## Component contract
 
-- **Provides:** component
+- **Provides:** `sigmaos-data-governance`
 - **Maturity:** Implemented
 - **Language:** rust
 
