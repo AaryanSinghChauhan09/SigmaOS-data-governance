@@ -1,0 +1,15 @@
+## SigmaOS-data-governance
+
+- [Home](Home.md)
+- [data-governance_Wiki](data-governance_Wiki.md) — SigmaOS-data-governance Component Wiki
+
+## Fleet
+
+- [SigmaOS connector](https://github.com/AaryanSinghChauhan09/SigmaOS) — fleet registry & hub
+- [SigmaOS-meta](https://github.com/AaryanSinghChauhan09/SigmaOS-meta) — fleet status & agent guide
+- [SigmaOS-ISO](https://github.com/AaryanSinghChauhan09/SigmaOS-ISO) — bootable images + installers
+
+## Debian / Mint track
+
+- [Debian-Edition-And-Packaging-Guide](https://github.com/AaryanSinghChauhan09/SigmaOS.wiki/wiki/Debian-Edition-And-Packaging-Guide)
+- [Coming-From-Debian](https://github.com/AaryanSinghChauhan09/SigmaOS.wiki/wiki/Coming-From-Debian)
