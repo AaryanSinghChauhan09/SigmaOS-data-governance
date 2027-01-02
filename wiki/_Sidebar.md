@@ -2,6 +2,7 @@
 
 - [Home](Home.md)
 - [data-governance_Wiki](data-governance_Wiki.md) — SigmaOS-data-governance Component Wiki
+- [Development-Plan](Development-Plan.md) — SigmaOS-data-governance — Development Plan
 
 ## Fleet
 
