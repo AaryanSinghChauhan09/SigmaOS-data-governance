@@ -1,3 +1,5 @@
+#![forbid(unsafe_code)]
+
 //! SigmaOS-data-governance — governance policy CLI.
 //!
 //! Commands:
